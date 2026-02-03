@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ff9aa2, #ff4d6d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      padding: 45px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255, 0, 120, 0.5);
+      z-index: 10;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 35px;
+      text-shadow: 0 0 15px pink;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      padding: 15px 32px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff2f6e;
+      color: white;
+      box-shadow: 0 0 20px #ff2f6e;
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff2f6e;
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      color: white;
+      font-size: 28px;
+      text-shadow: 0 0 25px pink;
+    }
+
+    /* Screen shakes */
+    .shake-light { animation: shakeLight 0.4s; }
+    .shake-medium { animation: shakeMedium 0.5s; }
+    .shake-heavy { animation: shakeHeavy 0.6s; }
+    .shake-insane { animation: shakeInsane 1s; }
+
+    @keyframes shakeLight {
+      0% { transform: translate(0); }
+      25% { transform: translate(-5px, 4px); }
+      50% { transform: translate(5px, -4px); }
+      75% { transform: translate(-4px, 5px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes shakeMedium {
+      0% { transform: translate(0); }
+      20% { transform: translate(-10px, 6px); }
+      40% { transform: translate(10px, -6px); }
+      60% { transform: translate(-8px, 6px); }
+      80% { transform: translate(8px, -6px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes shakeHeavy {
+      0% { transform: translate(0); }
+      15% { transform: translate(-15px, 8px); }
+      30% { transform: translate(15px, -8px); }
+      45% { transform: translate(-12px, 6px); }
+      60% { transform: translate(12px, -6px); }
+      75% { transform: translate(-10px, 5px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes shakeInsane {
+      0% { transform: translate(0); }
+      10% { transform: translate(-25px, 15px) rotate(-2deg); }
+      20% { transform: translate(25px, -15px) rotate(2deg); }
+      30% { transform: translate(-20px, 10px) rotate(-2deg); }
+      40% { transform: translate(20px, -10px) rotate(2deg); }
+      50% { transform: translate(-15px, 8px) rotate(-1deg); }
+      60% { transform: translate(15px, -8px) rotate(1deg); }
+      70% { transform: translate(-10px, 6px) rotate(-1deg); }
+      80% { transform: translate(10px, -6px) rotate(1deg); }
+      90% { transform: translate(-5px, 3px); }
+      100% { transform: translate(0); }
+    }
+
+    .heart {
+      position: absolute;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .burst {
+      position: absolute;
+      animation: burst 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(0); opacity: 1; }
+      100% {
+        transform: scale(2) translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="result" id="result">
+      💥💖 LOVE ACCEPTED 💖💥
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    let noCount = 0;
+
+    const yesTexts = [
+      "Yes 💖",
+      "Are you sure? 💗",
+      "Really sure? 💞",
+      "Think again 😳",
+      "Last chance 😌",
+      "Okay just say yes 💘"
+    ];
+
+    const shakes = ["shake-light", "shake-medium", "shake-heavy"];
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      yesBtn.style.transform = `scale(${1 + noCount * 0.2})`;
+      yesBtn.textContent =
+        yesTexts[Math.min(noCount, yesTexts.length - 1)];
+
+      const shake =
+        shakes[Math.min(noCount - 1, shakes.length - 1)];
+      document.body.classList.add(shake);
+      setTimeout(() => document.body.classList.remove(shake), 600);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      result.style.display = "block";
+
+      document.body.classList.add("shake-insane");
+      setTimeout(() => {
+        document.body.classList.remove("shake-insane");
+      }, 1000);
+
+      explodeLove(80);
+      startLoveTextCycle();
+    });
+
+    function startLoveTextCycle() {
+      const texts = [
+        "💥💖 LOVE ACCEPTED 💖💥",
+        "Gaveen loves you lots! 💖"
+      ];
+      let index = 0;
+      setInterval(() => {
+        result.textContent = texts[index];
+        index = (index + 1) % texts.length;
+      }, 2000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    function explodeLove(amount) {
+      for (let i = 0; i < amount; i++) {
+        const burst = document.createElement("div");
+        burst.classList.add("burst");
+        burst.textContent = "💘";
+        burst.style.left = "50vw";
+        burst.style.top = "50vh";
+        burst.style.fontSize = Math.random() * 25 + 25 + "px";
+        burst.style.setProperty("--x", `${Math.random() * 500 - 250}px`);
+        burst.style.setProperty("--y", `${Math.random() * 500 - 250}px`);
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
